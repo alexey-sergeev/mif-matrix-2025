@@ -27,6 +27,29 @@ class mif_mr_courses_list extends mif_mr_table {
     
 
     
+    // 
+    // Показывает Панель загрузки
+    // 
+    
+    public function get_download_panel()
+    {
+        global $tree;
+    
+        $out = '';
+
+        if ( ! empty( $this->get_courses_arr() ) ) {
+
+            $out .= '<div class="row">';
+            $out .= '<div class="col p-0 mb-5 mt-3">';
+            $out .= $this->get_one_archive( 'Шаблоны дисциплин', 'x-tpl' );
+            $out .= '</div>';
+            $out .= '</div>';
+
+        }
+
+        return apply_filters( 'mif_mr_courses_list_download_panel', $out );
+    }
+    
     
     // 
     // Показывает список дисциплины
@@ -71,7 +94,8 @@ class mif_mr_courses_list extends mif_mr_table {
         // p($a[$key2]);
         // p($courses_arr[$key]['courses'][$key2]['unit']);
 
-        $making = ( in_array( $courses_arr[$key]['courses'][$key2]['unit'], array( 'ЭК', 'ЗЧ', 'ЗЧО', 'К', 'КР', 'КРП', 'ГИА' ) )  ) ? false : true;
+        // $making = ( in_array( $courses_arr[$key]['courses'][$key2]['unit'], array( 'ЭК', 'ЗЧ', 'ЗЧО', 'К', 'КР', 'КРП', 'ГИА' ) )  ) ? false : true;
+        $making = ( in_array( $courses_arr[$key]['courses'][$key2]['unit'], mif_mr_opop_make::not_making() ) ) ? false : true;
 
         $course_id = ( isset( $a[$key2]['course_id'] ) ) ? $a[$key2]['course_id'] : 0;
         $link_lib = mif_mr_opop_core::get_opop_url() . 'lib-courses/' . $course_id;
@@ -104,12 +128,12 @@ class mif_mr_courses_list extends mif_mr_table {
         // НС
 
         $text = '';
-        if ( isset( $a[$key2]['category'] ) && $a[$key2]['category'] == 'local') 
+        if ( $making && isset( $a[$key2]['category'] ) && $a[$key2]['category'] == 'local') 
             $text = mif_mr_opop_core::get_span_label( 'a', $green, 'Локальная дисциплина', 'p-1 pr-2 pl-2' );    
-        if ( isset( $a[$key2]['category'] ) && $a[$key2]['category'] == 'lib') 
+        if ( $making && isset( $a[$key2]['category'] ) && $a[$key2]['category'] == 'lib') 
             $text = mif_mr_opop_core::get_span_label( 'b', $blue, 'Дисциплина наследуется', 'p-1 pr-2 pl-2' );    
         // $text = '<span class="rounded mr-green p-1" title="Дисциплина наследуется"><i class="fa-solid fa-link fa-xs"></i></span>';
-        if ( isset( $a[$key2]['category'] ) && $a[$key2]['category'] == 'missing') 
+        if ( $making && isset( $a[$key2]['category'] ) && $a[$key2]['category'] == 'missing') 
             $text = mif_mr_opop_core::get_span_label( 'a', $orange, 'Есть родительская дисциплина, но наследование не применяется', 'p-1 pr-2 pl-2' );    
             // $text = '<span class="rounded mr-yellow p-1" title="Есть родительская дисциплина, но наследование не применяется"><i class="fa-solid fa-link-slash fa-xs"></i></span>';
 
@@ -135,10 +159,11 @@ class mif_mr_courses_list extends mif_mr_table {
         
         // Шаблон
 
-        $name_new_course = ( isset( $a[$key2]['course_id'] ) ) ? '' : '&name=' . urlencode( $key2 );
+        // $name_new_course = ( isset( $a[$key2]['course_id'] ) ) ? '' : '&name=' . urlencode( $key2 );
 
         $s = '<i class="fa-regular fa-file-excel"></i>';
-        $ss = ( $mr->user_can(2) ) ? '<a href="' . $link_lib . '?download=course-x-tpl' . $name_new_course . '" title="Шаблон дисциплины">' . $s . '</a>' : $s;
+        // $ss = ( $mr->user_can(2) ) ? '<a href="' . $link_lib . '?download=course-x-tpl&name=' . urlencode( $key2 ) . '" title="Шаблон дисциплины">' . $s . '</a>' : $s;
+        $ss = ( $mr->user_can(2) ) ? '<a href="' . mif_mr_opop_core::get_opop_url() . 'courses/?download=course-x-tpl&name=' . urlencode( $key2 ) . '" title="Шаблон дисциплины">' . $s . '</a>' : $s;
         $text = ( $making ) ? '<span class="mr-gray rounded p-1">' . $ss . '</a>' : '';
         $arr[] = $this->add_to_col( $text, array('elem' => 'td', 'class' => '', 'title' => '') );
         
@@ -146,7 +171,7 @@ class mif_mr_courses_list extends mif_mr_table {
 
         $s = '<i class="fa-solid fa-caret-right"></i>';
         $ss = ( $mr->user_can(2) ) ? '<a href="' . $link_clean . '" title="Смотреть дисциплину">' . $s . '</a>' : $s;
-        $text = ( isset( $a[$key2]['course_id'] ) ) ? '<span class="mr-gray rounded p-1">' . $ss . '</a>' : '';
+        $text = ( $making && isset( $a[$key2]['course_id'] ) ) ? '<span class="mr-gray rounded p-1">' . $ss . '</a>' : '';
         $arr[] = $this->add_to_col( $text, array('elem' => 'td', 'class' => '', 'title' => '') );
         
         // Ссылка на библиотеку 

@@ -392,7 +392,20 @@ function mif_mr_the_main()
 function mif_mr_the_download_panel()
 {
     global $mif_mr_main;
-    echo $mif_mr_main->get_download_panel();
+    global $mif_mr_courses;
+
+    if ( ! empty( $mif_mr_main ) ) {
+
+        echo $mif_mr_main->get_download_panel();
+
+    }
+
+    if ( ! empty( $mif_mr_courses ) ) {
+
+        echo $mif_mr_courses->get_download_panel();
+
+    }
+
 }
 
 //

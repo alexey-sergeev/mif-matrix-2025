@@ -1429,6 +1429,8 @@ jq( 'body' ).on( 'click', '.one-archive', function() {
                     
                     if ( response ) {
                         
+                        console.log(response);
+
                         window.location.href = response;  
 
                         jq('.zip', elem).removeClass('d-none');

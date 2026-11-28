@@ -550,6 +550,7 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
                 $arr[$key2]['meta']['semesters'] = $tree['content']['curriculum']['data'][$key]['semesters'];
                 $arr[$key2]['meta']['semesters_stat'] = $this->get_semesters_stat( $tree['content']['curriculum']['data'][$key]['semesters'] );
                 $arr[$key2]['meta']['exam'] = $this->get_exam( $tree['content']['curriculum']['data'][$key]['semesters'] );
+                $arr[$key2]['meta']['exam_arr'] = $this->get_exam( $tree['content']['curriculum']['data'][$key]['semesters'], 'a' );
                 // $arr[$key2]['meta']['exam_descr'] = $this->get_exam_descr( $tree['content']['curriculum']['data'][$key]['semesters'] );
                 $arr[$key2]['meta']['exam_stat'] = $this->get_exam_stat( $tree['content']['curriculum']['data'][$key]['semesters'] );
 
@@ -675,6 +676,8 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
                     // p($i);
 
                 }
+
+            ksort( $arr[$key2]['data']['evaluations'] );
 
             $arr[$key2]['data']['evaluations_stat'] = array( 'cmp' => $c->get_cmp( implode( ', ', $cmp_total_arr ) ) );
 
@@ -1095,17 +1098,18 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
 
 
 
-
-    private function get_exam( $a ) 
+    private function get_exam( $a, $type = 's' ) 
     {
+        ksort( $a );
+
         $b = array();
 
         foreach ( $a as $k => $i ) {
             $e = ( isset( $i['att'] ) ) ? ' (' . implode( ', ', $i['att'] ) . ')' : '';
-            $b[] = $k . $e;
+            $b[$k] = $k . $e;
         }
 
-        return implode( ', ', $b );
+        return ( $type == 's' ) ? implode( ', ', $b ) : $b;
     }
 
 

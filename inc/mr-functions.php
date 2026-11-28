@@ -351,16 +351,19 @@ class mif_mr_functions {
 
         if ( isset( $wp_query->query_vars['id'] ) ) {
 
-            if ( $type == 'x-tpl' ) $a = array( 'course-x-tpl', 'Шаблон' );
+            if ( $type == 'x-tpl-raw' ) $a = array( 'course-x-tpl-raw', 'Шаблон' );
             // if ( $type == 'program' ) $a = array( 'course-x-tpl', 'Программа' );
             if ( $type == 'program' ) $a = array( 'course-d-program', 'Прог-ма' );
             if ( $type == 'text' ) $a = array( 'text-raw', 'Текст' );
 
+            if ( ! empty( $a ) ) {
 
-            $out .= '<div class="mb-3">'; 
-            $out .= '<a href="?download=' . $a[0]. '"><span class="mr-btn mr-gray rounded"><i class="fa fa-download" aria-hidden="true"></i></span>' . $a[1] . '</a>';
-            $out .= '</div>'; 
-        
+                $out .= '<div class="mb-3">'; 
+                $out .= '<a href="?download=' . $a[0]. '"><span class="mr-btn mr-gray rounded"><i class="fa fa-download" aria-hidden="true"></i></span>' . $a[1] . '</a>';
+                $out .= '</div>'; 
+
+            }
+            
         }
 
         return apply_filters( 'mif_mr_get_template', $out, $type );

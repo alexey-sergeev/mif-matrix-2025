@@ -76,8 +76,19 @@ class mif_mr_helper_download extends mif_mr_download {
         if ( $item == 'course-x-tpl' ) {
 
             $m = new mif_mr_opop();
-            // $m = new mif_mr_xlsx_tpl();
             $a = $m->make_xlsx_tpl();
+            
+            $this->download( $a['path'], $a['name'] );
+
+        }
+        
+        
+        // Шаблон дисциплины RAW
+        
+        if ( $item == 'course-x-tpl-raw' ) {
+
+            $m = new mif_mr_opop();
+            $a = $m->make_xlsx_tpl_raw();
             
             $this->download( $a['path'], $a['name'] );
 

@@ -8,6 +8,7 @@
     <div class="mt-5 mb-5">
     
         <?php mif_mr_the_link_edit(); ?>
+        <?php mif_mr_the_download_panel(); ?>
     
     </div>  
 

@@ -71,9 +71,71 @@ class mif_mr_opop_make extends mif_mr_opop_tree_clean {
     
     public function make_xlsx_tpl()
     {
+        // global $wp_query;
+        global $tree;
+
+        $course_name = ( ! empty( $_REQUEST['name'] ) ) ? sanitize_text_field( $_REQUEST['name'] ) : '';
+
+        $arr = array( 'name' => '', 'path' => '', 'res' => false );
+
+        // if ( isset( $wp_query->query_vars['id'] ) ) {
+        if ( ! empty( $tree['content']['courses']['clean'][$course_name] ) ) {
+
+            $arr2 = $tree['content']['courses']['clean'][$course_name];
+            
+            // $blank = apply_filters( 'course-x-tpl', dirname( __FILE__ ) . '/../templates/xlsx/course-x-tpl.xlsx' );
+            $blank = $this->get_blank();
+
+            // if ( empty( $arr2['name'] ) && isset( $_REQUEST['name'] ) ) $arr2['name'] = sanitize_text_field( $_REQUEST['name'] );
+            // if ( empty( $arr2['data'] ) && isset( $_REQUEST['name'] ) ) $arr2['data'] = array('data'=>array()); // !!!!
+
+            // $arr['name'] .= $arr2['name'] . ' (шаблон дисциплины).xlsx';
+            
+            $arr['name'] .= $course_name . ' (шаблон дисциплины).xlsx';
+
+            $m = new mif_mr_xlsx_tpl( $blank );
+            $arr['path'] = $m->arr_to_xlsx( $arr2 );
+
+            // p($wp_query->query_vars['id']);
+            // p(sanitize_text_field( $_REQUEST['name'] ));
+            // p($arr2);
+
+        } else {
+            
+            p( 'Какая-то ошибка. Код: 28110' );
+
+        }
+
+        // p($arr);
+        return $arr;
+        
+    }
+    
+
+
+    public static function get_blank()
+    {
+        return apply_filters( 'course-x-tpl', dirname( __FILE__ ) . '/../templates/xlsx/course-x-tpl.xlsx' );
+    }
+    
+
+    
+    public static function not_making()
+    {
+        return apply_filters( 'not-making-x-tpl', array( 'ЭК', 'ЗЧ', 'ЗЧО', 'К', 'КР', 'КРП', 'ГИА' ) );
+    }
+    
+
+
+    
+    //
+    // Делает шаблон дисциплины для выдачи пользователю (x-tpl-raw)
+    //
+    
+    public function make_xlsx_tpl_raw()
+    {
         global $wp_query;
         global $tree;
-        // p( $wp_query );
        
         $arr = array( 'name' => '', 'path' => '', 'res' => false );
 
@@ -83,27 +145,16 @@ class mif_mr_opop_make extends mif_mr_opop_tree_clean {
                  $tree['content']['lib-courses']['data'][$wp_query->query_vars['id']] :
                  array();
             
-            // p($arr2);
+            // $blank = apply_filters( 'course-x-tpl', dirname( __FILE__ ) . '/../templates/xlsx/course-x-tpl.xlsx' );
+            $blank = $this->get_blank();
 
-            $blank = apply_filters( 'course-x-tpl', dirname( __FILE__ ) . '/../templates/xlsx/course-x-tpl.xlsx' );
-
-            // $arr['name'] .= '123.xlsx';
-            // $name = $arr2['name'];
-            // if ( isset( $_REQUEST['name'] ) ) $name = sanitize_text_field( $_REQUEST['name'] );
-            
             if ( empty( $arr2['name'] ) && isset( $_REQUEST['name'] ) ) $arr2['name'] = sanitize_text_field( $_REQUEST['name'] );
             if ( empty( $arr2['data'] ) && isset( $_REQUEST['name'] ) ) $arr2['data'] = array('data'=>array()); // !!!!
 
-            // $arr['name'] .= $name . ' (шаблон дисциплины).xlsx';
-            $arr['name'] .= $arr2['name'] . ' (шаблон дисциплины).xlsx';
+            $arr['name'] .= $arr2['name'] . ' (шаблон дисциплины, raw).xlsx';
 
             $m = new mif_mr_xlsx_tpl( $blank );
-            // $m->arr_to_xlsx( $arr2 );
-            // $m->сorrection_height();
-            // $arr['path'] = $m->make_xlsx();
             $arr['path'] = $m->arr_to_xlsx( $arr2 );
-            // $m->сorrection_height();
-            // $m->make_xlsx();
 
         } else {
             

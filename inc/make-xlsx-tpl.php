@@ -33,13 +33,13 @@ class mif_mr_xlsx_tpl extends mif_mr_xlsx {
     // Перевести массив в файл xlsx  
     // 
     
-    public function arr_to_xlsx( $arr = array() )
+    public function arr_to_xlsx( $arr = array(), $file = NULL )
     {
         if ( empty( $arr['data'] ) ) return;
 
         $a = (array) $arr['data']; 
         // p($arr);
-        $arr2 = array();
+        // $arr2 = array();
 
         // p($this->scheme['name'][0]);
         // $this->set( $this->scheme['name'][0], 'name' );
@@ -48,9 +48,18 @@ class mif_mr_xlsx_tpl extends mif_mr_xlsx {
         // $name = $arr['name'];
         // if ( isset( $_REQUEST['name'] ) ) $name = sanitize_text_field( $_REQUEST['name'] );
 
+
+
         // Название, Цель
 
         $this->set( $this->scheme['name'][0], $arr['name'] );
+        
+        $this->set( $this->scheme['cmp'][0], $arr['meta']['cmp_raw'] );
+        $this->set( $this->scheme['hours'][0], $arr['meta']['hours_raw'] );
+
+        // $arr["cmp"][] = "C5";
+        // $arr["hours"][] = "C6";
+
         // $this->set( $this->scheme['name'][0], $name );
         if ( ! empty( $a['content']['target'] ) ) $this->set( $this->scheme['target'][0], $a['content']['target'] );
         if ( ! empty( $a['content']['target'] ) ) $this->set( $this->scheme['target_max'][0], $a['content']['target'] );
@@ -91,17 +100,32 @@ class mif_mr_xlsx_tpl extends mif_mr_xlsx {
         }
         
         // Оценочные средства
+
+        $d = ( ! empty( $a['evaluations'] ) ) ? array_keys( $a['evaluations'] )[0] : 0; 
+        
+        if ( ! empty( $arr['meta']['exam_arr'] ) ) {
             
+            for ( $i = 0; $i < 10; $i++ ) $this->set( $this->scheme['semesters'][$i], 
+                                                        ( ! empty( $arr['meta']['exam_arr'][$i + $d] ) ) ? $arr['meta']['exam_arr'][$i + $d] : '' ); 
+            
+            // foreach ( $arr['meta']['semesters'] as $k => $i ) 
+        
+        }
+        // p($a['evaluations']);
+
+        
         for ( $i = 0; $i < 10; $i++ ) {
 
             for ( $j = 0; $j < 10; $j++ ) { 
 
+                $jj = $j - $d;
+
                 if ( ! empty( $a['evaluations'][$j]['data'][$i]['name'] ) ) 
-                    $this->set( $this->scheme['evaluations_name_'.$i][$j], $a['evaluations'][$j]['data'][$i]['name'] );
+                    $this->set( $this->scheme['evaluations_name_'.$i][$jj], $a['evaluations'][$j]['data'][$i]['name'] );
                 if ( ! empty( $a['evaluations'][$j]['data'][$i]['att']['rating'] ) )
-                    $this->set( $this->scheme['evaluations_rating_'.$i][$j], $a['evaluations'][$j]['data'][$i]['att']['rating'] );
+                    $this->set( $this->scheme['evaluations_rating_'.$i][$jj], $a['evaluations'][$j]['data'][$i]['att']['rating'] );
                 if ( ! empty( $a['evaluations'][$j]['data'][$i]['att']['cmp'] ) )
-                    $this->set( $this->scheme['evaluations_cmp_'.$i][$j], $a['evaluations'][$j]['data'][$i]['att']['cmp'] );
+                    $this->set( $this->scheme['evaluations_cmp_'.$i][$jj], $a['evaluations'][$j]['data'][$i]['att']['cmp'] );
     
             }
 
@@ -159,13 +183,19 @@ class mif_mr_xlsx_tpl extends mif_mr_xlsx {
 
         // Сведения о шаблоне
         
-        $this->set( $this->scheme['opop'][0], get_the_title( $arr['from_id'] ) );
-        $this->set( $this->scheme['opop_url'][0], get_permalink( $arr['from_id'] ) );
+        $opop_id = ( isset( $arr['from_id'] ) ) ? $arr['from_id'] : mif_mr_opop_core::get_opop_id();
+
+        // $this->set( $this->scheme['opop'][0], get_the_title( $arr['from_id'] ) );
+        // $this->set( $this->scheme['opop_url'][0], get_permalink( $arr['from_id'] ) );
+        $this->set( $this->scheme['opop'][0], get_the_title( $opop_id ) );
+        $this->set( $this->scheme['opop_url'][0], get_permalink( $opop_id ) );
 
         // Коррекция высоты и получить готовый xlsx-файл
 
         $this->сorrection_height();
-        $path = $this->make_xlsx();
+        $path = $this->make_xlsx( $file );
+
+        // p($a);
 
         return $path;
     }
@@ -496,6 +526,18 @@ class mif_mr_xlsx_tpl extends mif_mr_xlsx {
         $arr["parts_outcomes_v_1"][] = "AA18";
         $arr["parts_outcomes_v_1"][] = "AD18";
         $arr["parts_outcomes_v_1_max"][] = "AG18";
+
+        $arr["semesters"][] = "C21";
+        $arr["semesters"][] = "F21";
+        $arr["semesters"][] = "I21";
+        $arr["semesters"][] = "L21";
+        $arr["semesters"][] = "O21";
+        $arr["semesters"][] = "R21";
+        $arr["semesters"][] = "U21";
+        $arr["semesters"][] = "X21";
+        $arr["semesters"][] = "AA21";
+        $arr["semesters"][] = "AD21";
+        
         $arr["evaluations_name_0"][] = "C22";
         $arr["evaluations_rating_0"][] = "D22";
         $arr["evaluations_cmp_0"][] = "E22";

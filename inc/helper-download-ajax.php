@@ -28,7 +28,7 @@ class mif_mr_helper_download_ajax extends mif_mr_download {
         global $tree;
 
         $item = sanitize_key( $_REQUEST['download'] );
-
+        
         $out = '';
 
         
@@ -60,13 +60,6 @@ class mif_mr_helper_download_ajax extends mif_mr_download {
                     
                 }
                 
-                // $names = apply_filters( 'mif-mr-download-panel-names', mif_mr_functions::get_download_panel_names() );
-                // $name_zip = $tree['main']['title'] . ' (' . mb_strtolower( $names[$type] ) . ').zip';
-
-                // $name_zip = $this->make_zip( $dir, $name_zip );
-
-                // $out .= mif_mr_opop_core::get_opop_url() . '?download=zip&type=' . $type;
-
             }
 
 
@@ -102,22 +95,41 @@ class mif_mr_helper_download_ajax extends mif_mr_download {
 
             $out .= mif_mr_opop_core::get_opop_url() . '?download=zip&type=' . $type;
 
+        }
 
+
+        // x-tpl
+
+        if ( $item === 'x-tpl' ) {
+            
+            $blank = mif_mr_opop_make::get_blank();
+            $dir = $this->get_home_dir( 'x-tpl' );
+
+            foreach ( $tree['content']['courses']['clean'] as $course ) {
+                
+                if ( in_array( $course['unit'], mif_mr_opop_make::not_making() ) ) continue;
+                    
+                // p($course);
+                // if ( empty( $arr2['name'] ) && isset( $_REQUEST['name'] ) ) $arr2['name'] = sanitize_text_field( $_REQUEST['name'] );
+                // if ( empty( $arr2['data'] ) && isset( $_REQUEST['name'] ) ) $arr2['data'] = array('data'=>array()); // !!!!
+
+                // $arr['name'] .= $arr2['name'] . ' (шаблон дисциплины).xlsx';
+                
+                $file = $course['name'] . ' (шаблон дисциплины).xlsx';
+
+                $m = new mif_mr_xlsx_tpl( $blank );
+                $arr['path'] = $m->arr_to_xlsx( $course, $dir . '/' . $file );
+
+            }
+
+            $name_zip = $tree['main']['title'] . ' (шаблоны дисциплин).zip';
+            $name_zip = $this->make_zip( $dir, $name_zip );
+            
+            $out .= mif_mr_opop_core::get_opop_url() . '?download=zip&type=x-tpl';
 
         }
 
         
-        // // Паспорта и программы формирования компетенций
-        
-        // if ( $item == 'passport' ) {
-
-        //     $m = new mif_mr_opop();
-        //     // $m = new mif_mr_xlsx_tpl();
-        //     $a = $m->make_docx_passport();
-            
-        //     $this->download( $a['path'], $a['name'] );
-
-        // }
      
         
         
@@ -133,7 +145,8 @@ class mif_mr_helper_download_ajax extends mif_mr_download {
 
         $files = scandir( $dir );
         $files = array_diff( $files, array( '.', '..' ) );
-        foreach ( $files as $k => $f ) if ( ! preg_match( '/.*.docx$/', $f ) ) unset( $files[$k] );
+        // foreach ( $files as $k => $f ) if ( ! preg_match( '/.*.docx$/', $f ) ) unset( $files[$k] );
+        foreach ( $files as $k => $f ) if ( preg_match( '/.*.zip$/', $f ) ) unset( $files[$k] );
 
         $zip = new ZipArchive();
 
