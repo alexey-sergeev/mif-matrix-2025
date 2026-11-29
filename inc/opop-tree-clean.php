@@ -93,10 +93,13 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
                                             }
 
         $arr['courses'] = array( 
+                                'title' => 'Дисциплины',
+                                'url' => 'lib-courses',
                                 'count' => $count,
                                 'оf_which' => $of_which,
                                 'result' => ( $of_which === 0 ) ? 'empty' :  ( ( $of_which === $count ) ? 'complete' : 'incomplete' ),
-                                'percent' => round( $percent / $count ),
+                                'percent' => ( $of_which !== 0 ) ? round( 100 * $count / $of_which ) : 0,
+                                'quality' => ( $count !== 0 ) ? round( $percent / $count ) : 0,
                                     );
 
 
@@ -113,10 +116,12 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
                                             }
 
         $arr['matrix'] = array( 
+                                'title' => 'Матрица компетенций',
+                                'url' => 'matrix',
                                 'count' => $count,
                                 'оf_which' => $of_which,
                                 'result' => ( $of_which === 0 ) ? 'empty' :  ( ( $of_which === $count ) ? 'complete' : 'incomplete' ),
-                                // 'percent' => round( $percent / $count ),
+                                'percent' => ( $of_which !== 0 ) ? round( 100 * $count / $of_which ) : 0,
                                     );
 
 
@@ -131,11 +136,13 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
                                                 // $percent += (int) $i['percent'];
                                             }
 
-        $arr['curriculum'] = array( 
+        $arr['curriculum'] = array(
+                                'title' => 'Учебный план', 
+                                'url' => 'curriculum',
                                 'count' => $count,
                                 'оf_which' => $of_which,
                                 'result' => ( $of_which === 0 ) ? 'empty' :  ( ( $of_which === $count ) ? 'complete' : 'incomplete' ),
-                                // 'percent' => round( $percent / $count ),
+                                'percent' => ( $of_which !== 0 ) ? round( 100 * $count / $of_which ) : 0,
                                     );
 
 
@@ -152,10 +159,13 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
         $count = 0;
         foreach ( $a as $i ) if ( $i !== '' ) $count++;
  
-        $arr['attributes'] = array( 
+        $arr['attributes'] = array(
+                                'title' => 'Атрибуты', 
+                                'url' => 'attributes',
                                 'count' => $count,
                                 'оf_which' => $of_which,
                                 'result' => ( $of_which === 0 ) ? 'empty' :  ( ( $of_which === $count ) ? 'complete' : 'incomplete' ),
+                                'percent' => ( $of_which !== 0 ) ? round( 100 * $count / $of_which ) : 0,
                                     );
 
 
@@ -170,10 +180,13 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
         $count = 0;
         foreach ( $a as $i ) if ( empty( $i['descr'] ) || $i['descr'] != 'none' ) $count++;
  
-        $arr['competencies'] = array( 
+        $arr['competencies'] = array(
+                                'title' => 'Компетенции', 
+                                'url' => 'lib-competencies',
                                 'count' => $count,
                                 'оf_which' => $of_which,
                                 'result' => ( $of_which === 0 ) ? 'empty' :  ( ( $of_which === $count ) ? 'complete' : 'incomplete' ),
+                                'percent' => ( $of_which !== 0 ) ? round( 100 * $count / $of_which ) : 0,
                                     );
 
         
@@ -186,10 +199,13 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
         $count = 0;
         foreach ( $a as $i ) if ( ! empty( $i['data'] ) ) $count++;
  
-        $arr['references'] = array( 
+        $arr['references'] = array(
+                                'title' => 'Справочники', 
+                                'url' => 'lib-references',
                                 'count' => $count,
                                 'оf_which' => $of_which,
                                 'result' => ( $of_which === 0 ) ? 'empty' :  ( ( $of_which === $count ) ? 'complete' : 'incomplete' ),
+                                'percent' => ( $of_which !== 0 ) ? round( 100 * $count / $of_which ) : 0,
                                     );
 
 
@@ -201,10 +217,13 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
         $count = 0;
         foreach ( $a as $i ) if ( ! empty( $i['file']['path'] ) ) $count++;
  
-        $arr['templates'] = array( 
+        $arr['templates'] = array(
+                                'title' => 'Шаблоны', 
+                                'url' => 'lib-templates',
                                 'count' => $count,
                                 'оf_which' => $of_which,
                                 'result' => ( $of_which === 0 ) ? 'empty' :  ( ( $of_which === $count ) ? 'complete' : 'incomplete' ),
+                                'percent' => ( $of_which !== 0 ) ? round( 100 * $count / $of_which ) : 0,
                                     );
         
         return $arr;

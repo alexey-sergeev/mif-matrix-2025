@@ -25,6 +25,7 @@ include_once dirname( __FILE__ ) . '/part-courses.php';
 include_once dirname( __FILE__ ) . '/part-matrix.php';
 include_once dirname( __FILE__ ) . '/part-curriculum.php';
 include_once dirname( __FILE__ ) . '/part-attributes.php';
+include_once dirname( __FILE__ ) . '/part-stat.php';
 
 include_once dirname( __FILE__ ) . '/set-core.php';
 include_once dirname( __FILE__ ) . '/set-competencies.php';

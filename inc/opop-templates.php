@@ -445,6 +445,17 @@ function mif_mr_the_attributes()
 // Выводит 
 //
 
+function mif_mr_the_stat()
+{
+    global $mif_mr_stat;
+    echo $mif_mr_stat->get_stat();
+}
+
+
+//
+// Выводит 
+//
+
 function mif_mr_the_curriculum()
 {
     global $mif_mr_curriculum;

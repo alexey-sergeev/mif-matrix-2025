@@ -256,6 +256,14 @@ class mif_mr_opop extends mif_mr_opop_make {
             
             case 'stat':
                 
+                global $mif_mr_stat;
+                $mif_mr_stat = new mif_mr_stat();
+                $mif_mr_stat->the_show();
+
+            break;
+            
+            case 'tree':
+                
                 global $mr;
 
                 if ( $mr->user_can( 3 ) ) {
