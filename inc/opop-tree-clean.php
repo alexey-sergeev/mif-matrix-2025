@@ -16,9 +16,6 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
     {
         parent::__construct();
 
-        // global $tree;
-        // $tree = $this->get_tree(); 
-        
         $this->get_tree_clean(); 
 
     }
@@ -57,17 +54,161 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
         
         $tree['content']['courses']['clean'] = $this->make_courses_clean();
         $tree['content']['courses']['errors'] = $this->make_courses_errors();
-        // $tree['templates'] = $this->make_templates_clean();
         $tree['content']['competencies']['data'] = $this->make_courses_competencies();
         
         $tree['content']['matrix']['stat']['modules'] = $this->make_matrix_stat( 'modules' );
         $tree['content']['matrix']['stat']['courses'] = $this->make_matrix_stat( 'courses' );
         $tree['content']['matrix']['stat']['all'] = $this->make_matrix_stat_all();
+        
+        $tree['statistics'] = $this->get_statistics();
 
     }
     
     
     
+
+
+   // 
+    // Статистика
+    // 
+    
+    private function get_statistics()
+    {
+        global $tree;
+    
+        $arr = array();
+    
+
+        // Дисциплины
+
+        $a = ( ! empty( $tree['content']['courses']['clean'] )) ? $tree['content']['courses']['clean'] : array();
+        foreach ( $a as $k => $i ) if ( in_array( $i['unit'], mif_mr_opop_make::not_making() ) ) unset( $a[$k] );
+        $of_which = count( $a );
+        $count = 0;
+        $percent = 0;
+        foreach ( $a as $i ) 
+            if ( ! empty( $i['course_id'] ) ) { 
+                                                $count++;
+                                                $percent += (int) $i['percent'];
+                                            }
+
+        $arr['courses'] = array( 
+                                'count' => $count,
+                                'оf_which' => $of_which,
+                                'result' => ( $of_which === 0 ) ? 'empty' :  ( ( $of_which === $count ) ? 'complete' : 'incomplete' ),
+                                'percent' => round( $percent / $count ),
+                                    );
+
+
+
+        // Матрица компетенций
+
+        $a = ( ! empty( $tree['content']['courses']['clean'] )) ? $tree['content']['courses']['clean'] : array();
+        $of_which = count( $a );
+        $count = 0;
+        foreach ( $a as $k => $i ) 
+            if ( ! empty( $tree['content']['matrix']['data'][$k] ) ) { 
+                                                $count++;
+                                                // $percent += (int) $i['percent'];
+                                            }
+
+        $arr['matrix'] = array( 
+                                'count' => $count,
+                                'оf_which' => $of_which,
+                                'result' => ( $of_which === 0 ) ? 'empty' :  ( ( $of_which === $count ) ? 'complete' : 'incomplete' ),
+                                // 'percent' => round( $percent / $count ),
+                                    );
+
+
+        // Учебный план
+
+        $a = ( ! empty( $tree['content']['courses']['clean'] )) ? $tree['content']['courses']['clean'] : array();
+        $of_which = count( $a );
+        $count = 0;
+        foreach ( $a as $k => $i ) 
+            if ( ! empty( $tree['content']['curriculum']['data'][$k] ) ) { 
+                                                $count++;
+                                                // $percent += (int) $i['percent'];
+                                            }
+
+        $arr['curriculum'] = array( 
+                                'count' => $count,
+                                'оf_which' => $of_which,
+                                'result' => ( $of_which === 0 ) ? 'empty' :  ( ( $of_which === $count ) ? 'complete' : 'incomplete' ),
+                                // 'percent' => round( $percent / $count ),
+                                    );
+
+
+
+        
+        // $arr['curriculum']
+        
+
+
+        // Атрибуты
+
+        $a = ( ! empty( $tree['content']['attributes']['data'] )) ? $tree['content']['attributes']['data'] : array();
+        $of_which = count( $a );
+        $count = 0;
+        foreach ( $a as $i ) if ( $i !== '' ) $count++;
+ 
+        $arr['attributes'] = array( 
+                                'count' => $count,
+                                'оf_which' => $of_which,
+                                'result' => ( $of_which === 0 ) ? 'empty' :  ( ( $of_which === $count ) ? 'complete' : 'incomplete' ),
+                                    );
+
+
+        
+        // $arr['attributes']
+
+
+        // Компетенции
+        
+        $a = ( ! empty( $tree['content']['competencies']['data'] )) ? $tree['content']['competencies']['data'] : array();
+        $of_which = count( $a );
+        $count = 0;
+        foreach ( $a as $i ) if ( empty( $i['descr'] ) || $i['descr'] != 'none' ) $count++;
+ 
+        $arr['competencies'] = array( 
+                                'count' => $count,
+                                'оf_which' => $of_which,
+                                'result' => ( $of_which === 0 ) ? 'empty' :  ( ( $of_which === $count ) ? 'complete' : 'incomplete' ),
+                                    );
+
+        
+        
+        
+        // Справочники
+        
+        $a = ( ! empty( $tree['content']['references']['data'] )) ? $tree['content']['references']['data'] : array();
+        $of_which = count( $a );
+        $count = 0;
+        foreach ( $a as $i ) if ( ! empty( $i['data'] ) ) $count++;
+ 
+        $arr['references'] = array( 
+                                'count' => $count,
+                                'оf_which' => $of_which,
+                                'result' => ( $of_which === 0 ) ? 'empty' :  ( ( $of_which === $count ) ? 'complete' : 'incomplete' ),
+                                    );
+
+
+
+        // Шаблоны
+
+        $a = ( ! empty( $tree['content']['templates']['data']['templates']['data'] )) ? $tree['content']['templates']['data']['templates']['data'] : array();
+        $of_which = count( $a );
+        $count = 0;
+        foreach ( $a as $i ) if ( ! empty( $i['file']['path'] ) ) $count++;
+ 
+        $arr['templates'] = array( 
+                                'count' => $count,
+                                'оf_which' => $of_which,
+                                'result' => ( $of_which === 0 ) ? 'empty' :  ( ( $of_which === $count ) ? 'complete' : 'incomplete' ),
+                                    );
+        
+        return $arr;
+    }
 
 
    // 
@@ -81,8 +222,6 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
         if ( empty( $tree['content']['lib-courses']['data'] ) ) return array();
         
         $arr = $tree['content']['lib-courses']['data'];
-        
-        // p( $tree['content']['lib-courses']['data'] );
         
         foreach ( $arr as $key => $item ) {
 
@@ -137,11 +276,6 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
 
         $arr = array();
 
-        // p($tree['param']['parents']['adapter'][$from_id]);
-        
-        // p('@');
-        // p($cmp);
-
         $m = new cmp();
 
         if ( isset( $tree['param']['parents']['adapter'][$from_id] ) ) {
@@ -160,18 +294,9 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
 
                 }
 
-                // p( $c );
-
-
             }  
 
-
-
-
-
         }
-
-        // p($arr);
 
         return implode( ', ', $arr );
 
@@ -188,17 +313,11 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
 
         $arr = array();
 
-        // p($tree['param']['parents']['data_att']);
-    
         if ( ! empty( $tree['param']['parents']['data_att'] ) ) {
         
             foreach ( $tree['param']['parents']['data_att'] as $item ) {
 
-                // p( $item );
-
                 foreach ( $item['att'] as $i ) {
-
-                    // p( $i );
 
                     $a = array_map( 'trim', explode( ':', $i ) );
 
@@ -207,7 +326,6 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
                         $arr[ $item['name'] ][ $a[0] ][] = $a[1]; 
 
                     }
-                    // p( $a );
 
                 }
 
@@ -215,8 +333,6 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
             
         }
 
-        // p($arr);
-        
         return $arr;
     }
 
@@ -236,9 +352,6 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
             $courses_arr = $m->get_courses_tree( $courses_arr );
 
         }
-
-        // p($courses_arr);
-        // p($matrix_arr);
 
         $cmp_stat = array();
 
@@ -261,7 +374,6 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
 
         }
 
-        // p($cmp_stat);
         return $cmp_stat;
     }
 
@@ -286,41 +398,11 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
 
         }
 
-        // p($cmp_stat);
         return $cmp_stat;
     }
 
 
 
-
-    // // 
-    // // Сделать templates чистыми
-    // // 
-    
-    // private function make_templates_clean()
-    // {
-    //     global $tree;
-
-    //     $arr = $tree['templates'];
-
-    //     // p($arr);
-    //     if ( isset( $tree['param']['templates']['data_att'] ) ) {
-
-    //         foreach( $tree['param']['templates']['data_att'] as $i ) {
-    
-    //             if ( empty( $tree['templates'][$i['att'][0]] ) ) continue;
-    //             $arr[$i['att'][0]]['data']['name'] = $i['name'];
-    
-    //         };
-        
-    //     }
-
-    //     // p($arr);
-
-    //     return apply_filters( 'mif_mr_core_opop_make_templates_clean', $arr );
-    // }
-    
-    
     
     
     
@@ -334,38 +416,19 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
         
         if ( empty( $tree['content']['competencies']['data'] ) ) return array();
         
-        // $arr = array();
         $arr = $tree['content']['competencies']['data'];
-        
-        // $a = array();
-        // foreach ( (array) $tree['content']['matrix']['data'] as $item ) $a = array_merge( $a, $item );
-        
-        // $c = new cmp();
-        // $index = $c->get_cmp( $a, 'arr' );
         
         foreach ( (array) $tree['content']['competencies']['data'] as $key => $cmp ) {
 
-
-            // p($cmp);
-            // p($arr[$key]);
-            
             if ( empty( $arr[$key]['name'] ) ) $arr[$key]['name'] = $key;
             if ( empty( $arr[$key]['descr'] ) ) $arr[$key]['descr'] = apply_filters( 'mif-mr-none', 'none' );
             if ( empty( $arr[$key]['category'] ) ) $arr[$key]['category'] = apply_filters( 'mif-mr-default', 'default' );
 
-            //     if ( isset( $tree['content']['competencies']['data'][$key] ) ) $arr[$key] = $tree['content']['competencies']['data'][$key];
-            
             $arr[$key]['unit'] = $this->get_cmp_unit( $key );
             $arr[$key]['outcomes'] = $this->get_cmp_outcomes( $key );
             $arr[$key]['courses'] = $this->get_cmp_courses( $key );
             
-            // p($arr[$key]);
         }
-
-
-
-
-        // p($index);
 
         return apply_filters( 'mif_mr_core_opop_make_courses_competencies', $arr );
     }
@@ -379,24 +442,18 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
     
         $arr = array( 'z' => array(), 'u' => array(), 'v' => array() );        
 
-        // p( '@' . $name );
-
         $c = new cmp();
 
         foreach ( $tree['content']['courses']['clean'] as $a ) {
             
-            // p($a);
-
             if ( empty( $a['meta']['cmp'] ) ) continue;
             if ( ! in_array( $name, $a['meta']['cmp'] ) ) continue;
-            // if ( in_array( $a['unit'], array( 'ОД', 'ВД', 'УП', 'ПП', 'НИР' ) ) ) $arr['courses'][] = $a['name'];
             if ( empty( $a['data']['content']['parts'] ) ) continue;
 
             foreach ( (array) $a['data']['content']['parts'] as $i ) {
 
                 if ( ! in_array( $name, $c->get_cmp( $i['cmp'], 'a' ) ) ) continue;
 
-                // p($i['outcomes']['z']);
                 if ( isset( $i['outcomes']['z'] ) ) $arr['z'] = array_merge( $arr['z'], $i['outcomes']['z'] );
                 if ( isset( $i['outcomes']['u'] ) ) $arr['u'] = array_merge( $arr['u'], $i['outcomes']['u'] );
                 if ( isset( $i['outcomes']['v'] ) ) $arr['v'] = array_merge( $arr['v'], $i['outcomes']['v'] );
@@ -408,8 +465,6 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
         sort( $arr['z'] );
         sort( $arr['u'] );
         sort( $arr['v'] );
-
-        // p($arr);
 
         return $arr;
     }
@@ -433,8 +488,6 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
 
         }
 
-        // sort( $arr );
-
         return $arr;
     }
 
@@ -445,7 +498,6 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
     {
         
         $prefix = explode( '-', $name )[0];
-        // p($prefix);
 
         switch ( $prefix ) {
             
@@ -486,16 +538,12 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
         $arr = array();
         
         foreach ( $tree['content']['courses']['complete'] as $key => $item ) {
-        // foreach ( $tree['content']['courses']['complete'] as $item ) {
 
-            // if ( empty( $item['course_id'] ) ) continue;
             $is_course = ( empty( $item['course_id'] ) ) ? false : true;
 
-            // $key2 = $item['course_id'];
             $key2 = $key;
 
             $c = new cmp( ( isset( $tree['content']['matrix']['data'][$key] ) ) ? $tree['content']['matrix']['data'][$key] : '' );
-            // $k = $item['course_id'];
 
             $arr[$key2]['course_id'] = ( isset( $item['course_id'] ) ) ? $item['course_id'] : NULL;
             $arr[$key2]['name'] = $key;
@@ -510,8 +558,6 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
 
             // Компетенции
 
-            // $arr[$key2]['meta']['cmp_descr'] = array();
-
             if ( ( isset( $tree['content']['matrix']['data'][$key] ) ) ) {
 
                 $arr[$key2]['meta']['cmp'] = $tree['content']['matrix']['data'][$key];
@@ -519,7 +565,6 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
 
                 foreach ( $tree['content']['matrix']['data'][$key] as $i ) {
 
-                    // $arr[$key2]['meta']['cmp_descr'][] = ( isset( $tree['content']['competencies']['data'][$i] ) ) ?
                     $arr[$key2]['meta']['cmp_descr'][] = ( ! empty( $tree['content']['competencies']['data'][$i] ) ) ?
                             array( 
                                 'name' => $tree['content']['competencies']['data'][$i]['name'],
@@ -555,7 +600,6 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
                 $arr[$key2]['meta']['exam_stat'] = $this->get_exam_stat( $tree['content']['curriculum']['data'][$key]['semesters'] );
 
             }
-            // p($tree['content']['curriculum']['data'][$key]['course_stat']);
 
             // Cтатистика по всем семестрам 
             
@@ -565,8 +609,6 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
 
                 $arr[$key2]['meta']['hours_stat']['hours'] = $this->get_hours_z( $tree['content']['curriculum']['data'][$key]['course_stat'] );
                 $arr[$key2]['meta']['hours_stat']['hours_ze'] = $this->get_hours_ze( $tree['content']['curriculum']['data'][$key]['course_stat'] );
-                // $arr[$key2]['meta']['hours_z'] = $this->get_hours_z( $tree['content']['curriculum']['data'][$key]['course_stat'] );
-                // $arr[$key2]['meta']['hours_ze'] = $this->get_hours_ze( $tree['content']['curriculum']['data'][$key]['course_stat'] );
                 $arr[$key2]['meta']['hours_raw'] = $this->get_hours_raw( $tree['content']['curriculum']['data'][$key]['course_stat'] );
                 
             }
@@ -585,10 +627,6 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
             if ( ! empty( $dd = $this->get_evaluations( $d ) ) ) $arr[$key2]['meta']['evaluations'] = $dd;
             
             
-            // $arr[$key2]['outcomes']['z'] = $this->get_outcomes( $d, 'z' );
-            // $arr[$key2]['outcomes']['u'] = $this->get_outcomes( $d, 'u' );
-            // $arr[$key2]['outcomes']['v'] = $this->get_outcomes( $d, 'v' );
-            
 
             // Содержание
 
@@ -597,16 +635,14 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
 
             if ( isset( $d['content']['parts'] ) ) {
 
-                $hours_arr = $this->get_part_hours( $tree['content']['curriculum']['data'][$key]['course_stat'], $d['content']['parts'] );
+                
+                if ( ! empty( $tree['content']['curriculum']['data'][$key]['course_stat'] ) ) 
+                    $hours_arr = $this->get_part_hours( $tree['content']['curriculum']['data'][$key]['course_stat'], $d['content']['parts'] );
                 $cmp_total_arr = array();
                 $hours_total_arr = array();
                 
                 foreach ( $d['content']['parts'] as $k => $i ) {
                     
-                    // p($k);
-                    // p($i);
-                    // p($i['cmp']);
-                
                     $arr[$key2]['data']['content']['parts'][$k]['name'] = $i['name'];
                     $arr[$key2]['data']['content']['parts'][$k]['cmp'] = $c->get_cmp( $i['cmp'] );
                     $cmp_total_arr[] = $c->get_cmp( $i['cmp'] );
@@ -669,11 +705,7 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
 
                     } 
 
-
                     if ( isset( $d['evaluations'][$n+1]['data'] ) ) $n++;
-
-                    // p($k);
-                    // p($i);
 
                 }
 
@@ -681,34 +713,20 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
 
             $arr[$key2]['data']['evaluations_stat'] = array( 'cmp' => $c->get_cmp( implode( ', ', $cmp_total_arr ) ) );
 
-
-            // p($d['evaluations']);
-            // p($tree['content']['lib-courses']['data'][$item['course_id']]['data']);
-
-            // p($item);
-            // p($d);
-            
             $arr[$key2]['data']['biblio'] = ( $is_course ) ? $d['biblio'] : array( 'basic' => NULL, 'additional' => NULL );
             $arr[$key2]['data']['it'] = ( $is_course ) ? $d['it'] : array( 'inet' => NULL, 'app' => NULL );
             $arr[$key2]['data']['mto'] = ( $is_course ) ? $d['mto'] : array( 'mto' => NULL );
-            // $arr[$key2]['data']['guidelines'] = ( $is_course ) ? $d['guidelines'] : array();
 
             $g = new guidelines();
             
             $lib = ( ! empty( $tree['content']['references']['data']['guidelines'] ) ) ? $tree['content']['references']['data']['guidelines'] : '';
             $cur = ( ! empty( $tree['content']['curriculum']['data'][$key] ) ) ? $tree['content']['curriculum']['data'][$key] : '';
-            
 
             $arr[$key2]['data']['guidelines'] = ( $is_course ) ? $g->get_guidelines( $d['guidelines'], $lib, $arr[$key2] ) : array();
 
             $arr[$key2]['data']['authors'] = ( $is_course ) ? $d['authors'] : array( 'authors' => NULL );
 
-            // p($arr[$key2]);
-
         }
-
-
-        // p($arr);
 
         return apply_filters( 'mif_mr_core_opop_make_courses_clean', $arr );
     }
@@ -730,7 +748,6 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
             
             if ( empty( $item['course_id'] ) ) continue;
             
-            // $key2 = $item['course_id'];
             $key2 = $key;
             $arr = $tree['content']['courses']['clean'][$key2];
 
@@ -756,7 +773,7 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
             }
 
             $err[$key2]['meta']['errors']['outcomes'][] = $this->is_empty( $arr['meta']['outcomes'] );
-            // $err[$key2]['meta']['errors']['evaluations'][] = $this->is_empty( $arr['meta']['evaluations'] );
+
 
             // Содержание дисциплины
 
@@ -845,8 +862,6 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
 
             // Итого
 
-            // $index = array( '', );
-
             $b = array();
 
             $b[] = $this->total( $err[$key2]['meta'] );
@@ -879,25 +894,12 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
             $b[] = $this->total( $err[$key2]['data']['authors'] );
             $err[$key2]['data']['authors']['total'] = $b[array_key_last( $b )];
 
-            // p( count( $b) );
-            
-            // $bb = array();
-            // foreach ( $b as $i ) $bb[] = ( empty( $i) ) ? 1 : 0;
-            
             $p = 0;
             foreach ( $b as $i ) if ( empty( $i) ) $p++;
 
             $tree['content']['courses']['clean'][$key2]['percent'] = round( 100 * $p / count( $b ) );
             
-            // p( $tree['content']['courses']['clean'][$key2]['percent'] );
-        
-
-            // p( round( 100 * $p / count( $b ) ) );
-
         }
-
-
-        // p($err);
 
         return apply_filters( 'mif_mr_core_opop_make_courses_errors', $err );
     }
@@ -926,17 +928,11 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
 
     private function total( $arr )
     {
-        // $sum = 0;
-        // array_walk_recursive( $arr, function( $item ) use ( &$sum ) { $sum += $item; } );
-        // return ( $sum == 0 ) ? false : true;
-        
         $res = array();
         
         array_walk_recursive( $arr, function( $item ) use ( &$res ) { $res[] = $item; } );
         $res = array_unique( $res );
         $res = array_diff( $res, array( 0 ) );
-
-        // p( $res );
 
         return $res;
     }
@@ -970,21 +966,12 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
                     if ( in_array( $item['unit'], array( 'ВД' ) ) ) $a[$cmp]['2'][] = $course;
                     if ( in_array( $item['unit'], array( 'УП', 'ПП', 'НИР' ) ) ) $a[$cmp]['3'][] = $course;
 
-                    // p($cmp);
-                    // p($course);
-                    // p($item['unit']);
-                    // p($tree['content']['matrix']['data'][$course]);
-
                 }
 
             }
 
         }
 
-
-        // p($current_course);
-        // p($a);
-        
         return $a;
     }
 
@@ -994,10 +981,6 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
     private function get_prev_next( $current_course )
     {
         global $tree;
-
-        // p($current_course);
-        // // p($tree['content']['matrix']['data'][$current_course]);
-        // p($tree['content']['curriculum']['data'][$current_course]);
 
         if ( empty( $tree['content']['curriculum']['data'] ) ) return;
         if ( empty( $tree['content']['curriculum']['data'][$current_course]['semesters'] ) ) return;
@@ -1014,9 +997,6 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
                 if ( isset( $tree['content']['courses']['complete'][$course] ) && 
                         ! in_array( $tree['content']['courses']['complete'][$course]['unit'], array( 'ЭК', 'ЗЧ', 'ЗЧО' ) ) && in_array( $cmp, $i ) ) $courses[] = $course;
         
-        // p($tree['content']['courses']['complete'][$course]);
-        // p($tree);
-            
         $courses = array_unique( $courses );
         $courses = array_values( $courses );
         
@@ -1040,8 +1020,6 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
         foreach ( $courses as $key => $course ) 
             if ( isset( $semesters[$key]['sem'] ) && $semesters[$key]['sem'][array_key_last($semesters[$key]['sem'])] > $cc[array_key_last($cc)] ) $a['next'][] = $course; 
  
-        // p($a);
-        
         return $a;
     }
 
@@ -1074,8 +1052,6 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
         $a = array_unique( $a );
         sort( $a );
         
-        // p($a);
-
         return $a;
     }
 
@@ -1089,8 +1065,6 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
         $a = array();
         foreach ( $d['content']['parts'] as $i ) foreach( (array) $i['outcomes'][$k] as $i2 ) $a[] = trim( $i2, ',.;: ');
         $a = array_unique( $a );
-        
-        // p($a);
 
         return $a;
     }
@@ -1189,13 +1163,6 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
         foreach ( $hf as $k => $i ) $hd[$k] = $ht[$k] - $hf[$k];
         foreach ( $hd as $k => $i ) $hours_arr[0][$k] += $i; 
 
-        // p('@');
-        // p($hours_arr);
-        // p($hs);
-        // p($ht);
-        // p($hf);
-        // p($hd); 
-    
         return $hours_arr;
 
     }

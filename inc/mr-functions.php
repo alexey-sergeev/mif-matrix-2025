@@ -382,7 +382,10 @@ class mif_mr_functions {
     public static function get_download_panel_names()
     {
         global $tree;
-        $index = $tree['content']['templates']['data']['templates']['index_by_place'];
+        // $index = $tree['content']['templates']['data']['templates']['index_by_place'];
+        $index = ( ! empty( $tree['content']['templates']['data']['templates']['index_by_place'] )) ? 
+                            $tree['content']['templates']['data']['templates']['index_by_place'] : 
+                            array();
         ksort( $index );
 
         $names = array();

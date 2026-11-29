@@ -227,15 +227,19 @@ class mif_mr_main extends mif_mr_table {
 
         $arr[] = $this->add_to_col( '', array('elem' => 'th' ) );
 
-        foreach ( $tree['content']['templates']['data']['templates']['index_by_place'] as $k => $item ) {
-
-            if ( ! preg_match( '/^b.*/', $k ) ) continue;
-
-            $name = $item[ array_keys( $item )[0] ]['name'];
-            // p($item[ array_keys( $item )[0] ]);
-            $text = '<span title="' . $name . '">' . mb_substr( $name, 0, 1 ) . '</span>';
-            $arr[] = $this->add_to_col( $text, array('elem' => 'th' ) );
-
+        if ( ! empty( $tree['content']['templates']['data']['templates']['index_by_place'] )) {
+    
+            foreach ( $tree['content']['templates']['data']['templates']['index_by_place'] as $k => $item ) {
+    
+                if ( ! preg_match( '/^b.*/', $k ) ) continue;
+    
+                $name = $item[ array_keys( $item )[0] ]['name'];
+                // p($item[ array_keys( $item )[0] ]);
+                $text = '<span title="' . $name . '">' . mb_substr( $name, 0, 1 ) . '</span>';
+                $arr[] = $this->add_to_col( $text, array('elem' => 'th' ) );
+    
+            }
+        
         }
 
         return $arr;
