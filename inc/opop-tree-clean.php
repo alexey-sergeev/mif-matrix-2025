@@ -86,11 +86,14 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
         $of_which = count( $a );
         $count = 0;
         $percent = 0;
+
         foreach ( $a as $i ) 
             if ( ! empty( $i['course_id'] ) ) { 
                                                 $count++;
                                                 $percent += (int) $i['percent'];
                                             }
+
+        $quality = ( $count !== 0 ) ? round( $percent / $count ) : 0;
 
         $arr['courses'] = array( 
                                 'title' => 'Дисциплины',
@@ -99,7 +102,9 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
                                 'оf_which' => $of_which,
                                 'result' => ( $of_which === 0 ) ? 'empty' :  ( ( $of_which === $count ) ? 'complete' : 'incomplete' ),
                                 'percent' => ( $of_which !== 0 ) ? round( 100 * $count / $of_which ) : 0,
-                                'quality' => ( $count !== 0 ) ? round( $percent / $count ) : 0,
+                                'quality' => $quality,
+                                'url_quality' => 'courses',
+                                'result_quality' => ( $quality === 0 ) ? 'empty' :  ( ( $quality === 100 ) ? 'complete' : 'incomplete' ),
                                     );
 
 
@@ -154,13 +159,17 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
 
         // Атрибуты
 
-        $a = ( ! empty( $tree['content']['attributes']['data'] )) ? $tree['content']['attributes']['data'] : array();
+        $a = array();
+        $aa = ( ! empty( $tree['content']['attributes']['data'] )) ? $tree['content']['attributes']['data'] : array();
+        $index = ( isset( $tree['param']['attributes']['data'] )) ? $tree['param']['attributes']['data'] : array();
+        foreach ( $index as $item ) $a[$item] = $aa[$item];
         $of_which = count( $a );
         $count = 0;
         foreach ( $a as $i ) if ( $i !== '' ) $count++;
  
         $arr['attributes'] = array(
-                                'title' => 'Атрибуты', 
+                                // 'title' => 'Атрибуты', 
+                                'title' => 'Основные атрибуты',
                                 'url' => 'attributes',
                                 'count' => $count,
                                 'оf_which' => $of_which,
@@ -225,7 +234,25 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
                                 'result' => ( $of_which === 0 ) ? 'empty' :  ( ( $of_which === $count ) ? 'complete' : 'incomplete' ),
                                 'percent' => ( $of_which !== 0 ) ? round( 100 * $count / $of_which ) : 0,
                                     );
-        
+
+
+        // Итог
+
+        $total_arr = array();
+
+        foreach ( $arr as $a ) {
+
+            if ( isset( $a['percent'] ) ) $total_arr[] = $a['percent'];
+            if ( isset( $a['quality'] ) ) $total_arr[] = $a['quality'];
+
+        }
+
+        $percent = ( ! empty( $total_arr ) ) ? round( array_sum( $total_arr ) / count( $total_arr ) ) : 0;        
+
+        $arr['total'] = array(
+                                'title' => 'Суммарный итог', 
+                                'percent' => $percent,
+                            );
         return $arr;
     }
 

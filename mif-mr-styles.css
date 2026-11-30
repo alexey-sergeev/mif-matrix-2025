@@ -387,3 +387,31 @@ footer {
 footer .content ul {
     margin-top: 0;
 }
+
+
+/* circle */
+
+.circle {
+    display: block;
+    float: left;
+}
+
+circle {
+  fill: rgba(0,0,0,0);
+  stroke: #eee;
+  stroke-width: 15;
+  stroke-dasharray: 314px 314px;
+}
+
+circle:nth-child(2n) {
+  fill: rgba(0,0,0,0);
+  stroke: #0099FF;
+  stroke-width: 15;
+}
+
+text.progress {
+  text-anchor: middle; 
+  fill: #474747; 
+  font-size: 20px;
+  font-weight: bold;
+}
