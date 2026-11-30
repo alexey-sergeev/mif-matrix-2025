@@ -79,18 +79,18 @@ class mif_mr_stat extends mif_mr_part_core {
 
         $out .= '<div class="row mt-4 mb-4">';
         $out .= '<div class="col pt-2 pb-2 border bg-light border-light fw-semibold">';
-        $out .= 'Дисциплины';
+        $out .= 'Содержание';
         $out .= '</div>';
         $out .= '</div>';
 
         $out .= $this->get_stat_part( $tree['statistics']['courses'] );
         $out .= $this->get_stat_part( $tree['statistics']['curriculum'] );
         
-        $out .= '<div class="row mt-3 mb-3">';
-        $out .= '<div class="col pt-2 pb-2 border bg-light border-light fw-semibold">';
-        $out .= 'Компетенции';
-        $out .= '</div>';
-        $out .= '</div>';
+        // $out .= '<div class="row mt-3 mb-3">';
+        // $out .= '<div class="col pt-2 pb-2 border bg-light border-light fw-semibold">';
+        // $out .= 'Компетенции';
+        // $out .= '</div>';
+        // $out .= '</div>';
         
         $out .= $this->get_stat_part( $tree['statistics']['competencies'] );
         $out .= $this->get_stat_part( $tree['statistics']['matrix'] );
