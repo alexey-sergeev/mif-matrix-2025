@@ -114,7 +114,8 @@ class mif_mr_main extends mif_mr_table {
     
     
     
-    
+       
+
     
     // 
     // Показывает Панель загрузки

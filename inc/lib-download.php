@@ -314,7 +314,7 @@ class mif_mr_download {
     {
         global $mr;
                
-        if ( ! $mr->user_can(2) ) {
+        if ( ! $mr->user_can(1) ) {
             p( 'Access denied' );    
             return;
         }

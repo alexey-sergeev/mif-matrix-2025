@@ -51,7 +51,8 @@ class mif_mr_helper_download_ajax extends mif_mr_download {
                     if ( ! empty( $tree['content']['templates']['data']['templates']['index_by_place'][$type][$course['unit']] ) ) {
 
                         $item = $tree['content']['templates']['data']['templates']['index_by_place'][$type][$course['unit']];
-                        $file = $course['name'] . ' (' . mb_strtolower( $item['name'] ) . ').docx';
+                        // $file = $course['name'] . ' (' . mb_strtolower( $item['name'] ) . ').docx';
+                        $file = mif_mr_functions::mb_substr( $course['name'], 90 ) . ' (' . mb_strtolower( $item['name'] ) . ').docx';
                         
                         $m = new mif_mr_docx_program( $item['path'] );
                         $m->arr_to_docx( $course, $dir . '/' . $file );
@@ -97,6 +98,7 @@ class mif_mr_helper_download_ajax extends mif_mr_download {
 
         }
 
+        // p($tree);
 
         // x-tpl
 
@@ -115,19 +117,23 @@ class mif_mr_helper_download_ajax extends mif_mr_download {
 
                 // $arr['name'] .= $arr2['name'] . ' (шаблон дисциплины).xlsx';
                 
-                $file = $course['name'] . ' (шаблон дисциплины).xlsx';
-
+                // $file = $course['name'] . ' (шаблон дисциплины).xlsx';
+                $file = mif_mr_functions::mb_substr( $course['name'], 100 ) . ' (шаблон дисциплины).xlsx';
+               
                 $m = new mif_mr_xlsx_tpl( $blank );
                 $arr['path'] = $m->arr_to_xlsx( $course, $dir . '/' . $file );
 
             }
 
+            
             $name_zip = $tree['main']['title'] . ' (шаблоны дисциплин).zip';
             $name_zip = $this->make_zip( $dir, $name_zip );
             
             $out .= mif_mr_opop_core::get_opop_url() . '?download=zip&type=x-tpl';
 
         }
+
+
 
         
      

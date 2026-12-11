@@ -8,12 +8,12 @@
     <div class="mt-5 mb-5">
     
         <?php mif_mr_the_link_edit(); ?>
-        <?php mif_mr_the_download_panel(); ?>
+        <?php mif_mr_the_download_panel( 'courses' ); ?>
     
     </div>  
 
 
-    <?php mif_mr_show_explanation('courses'); ?>
+    <?php mif_mr_show_explanation( 'courses' ); ?>
     <div class="row">
         
             <?php mif_mr_show_panel( 'courses' ); ?>

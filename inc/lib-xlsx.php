@@ -172,7 +172,7 @@ class mif_mr_xlsx  {
 
     function make_xlsx( $file = NULL )
     {
-   
+
         if ( $file === NULL ) $file = mif_mr_download::get_path_tmp( 'xlsx' );
 
         $writer = new Xlsx( $this->spreadsheet );

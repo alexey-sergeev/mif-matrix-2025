@@ -222,27 +222,27 @@ function mif_mr_the_link_edit_visual()
 }
 
 
-//
-// Выводит 
-//
+// //
+// // Выводит 
+// //
 
-function mif_mr_panel_for_download( $type = 'matrix' )
-{
-    global $mr;
+// function mif_mr_panel_for_download( $type = 'matrix' )
+// {
+//     global $mr;
     
-    if ( $type == 'matrix' ) {
+//     if ( $type == 'matrix' ) {
         
-        if ( $mr->user_can( 2 ) ) {
+//         if ( $mr->user_can( 2 ) ) {
 
-            global $mif_mr_matrix;
-            echo $mif_mr_matrix->get_panel_for_download();
+//             global $mif_mr_matrix;
+//             echo $mif_mr_matrix->get_panel_for_download();
 
-        } 
+//         } 
 
-    }
+//     }
 
     
-}
+// }
 
 
 
@@ -389,24 +389,47 @@ function mif_mr_the_main()
 // Выводит 
 //
 
-function mif_mr_the_download_panel()
+function mif_mr_the_download_panel( $type = 'main' )
 {
-    global $mif_mr_main;
-    global $mif_mr_courses;
+    global $mr;
+    
+    if ( $type == 'main' ) {
+        
+        if ( $mr->user_can( 2 ) ) {
 
-    if ( ! empty( $mif_mr_main ) ) {
+            global $mif_mr_main;
+            echo $mif_mr_main->get_download_panel();
 
-        echo $mif_mr_main->get_download_panel();
-
-    }
-
-    if ( ! empty( $mif_mr_courses ) ) {
-
-        echo $mif_mr_courses->get_download_panel();
+        }
 
     }
+    
+    if ( $type == 'courses' ) {
+        
+        if ( $mr->user_can( 2 ) ) {
 
+            global $mif_mr_courses;
+            echo $mif_mr_courses->get_download_panel();
+        
+        }
+
+    }
+    
+    if ( $type == 'matrix' ) {
+        
+        if ( $mr->user_can( 2 ) ) {
+
+            global $mif_mr_matrix;
+            echo $mif_mr_matrix->get_panel_for_download();
+
+        } 
+
+    }
+    
 }
+
+
+
 
 //
 // Выводит 
