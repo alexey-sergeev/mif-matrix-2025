@@ -162,7 +162,7 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
         $a = array();
         $aa = ( ! empty( $tree['content']['attributes']['data'] )) ? $tree['content']['attributes']['data'] : array();
         $index = ( isset( $tree['param']['attributes']['data'] )) ? $tree['param']['attributes']['data'] : array();
-        foreach ( $index as $item ) $a[$item] = $aa[$item];
+        foreach ( $index as $item ) $a[$item] = ( isset( $aa[$item] ) ) ? $aa[$item] : '';
         $of_which = count( $a );
         $count = 0;
         foreach ( $a as $i ) if ( $i !== '' ) $count++;
