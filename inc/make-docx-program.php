@@ -26,7 +26,7 @@ class mif_mr_docx_program extends mif_mr_docx {
     function arr_to_docx( $arr, $file = NULL )
     {
 
-        p($arr);
+        // p($arr);
         $a = array();
 
         $a['name'] = $arr['name'];
