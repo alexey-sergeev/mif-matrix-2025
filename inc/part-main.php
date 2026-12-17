@@ -196,6 +196,8 @@ class mif_mr_main extends mif_mr_table {
         $text = '<div class="text-center"><small>' . $courses_arr[$key]['courses'][$key2]['unit'] . '</small></div>';
         $arr[] = $this->add_to_col( $text, array('elem' => 'td', 'class' => '', 'title' => '') );
 
+        if ( empty( $tree['content']['templates']['data']['templates']['index_by_place'] ) ) return $arr;
+
         foreach ( $tree['content']['templates']['data']['templates']['index_by_place'] as $k => $item ) {
 
             if ( ! preg_match( '/^b.*/', $k ) ) continue;
@@ -251,6 +253,8 @@ class mif_mr_main extends mif_mr_table {
     public function filter_tbody_colspan( $n )
     {
         global $tree;
+
+        if ( empty( $tree['content']['templates']['data']['templates']['index_by_place'] ) ) return $n + 1;
 
         $nn = 0;
 

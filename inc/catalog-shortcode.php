@@ -289,18 +289,23 @@ class mif_mr_catalog_shortcode extends mif_mr_catalog_core {
 
             $l = 'white';
 
-            foreach ( array( 'department', 'degree', 'period', 'form' ) as $item ) {
+            // if ( current_user_can( 'editor' ) ) {
 
+            foreach ( array( 'department', 'degree', 'period', 'form' ) as $item ) {
+                
                 $n = count( $arr[$key]['categories'][$item]['category'] );
                 $arr[$key]['categories'][$item]['count'] = $n;
                 
-                $c = ( $n == 1) ? 'white' : ( ( $n == 0) ? 'red' : 'yellow' );
-                $arr[$key]['categories'][$item]['class'] = $c;
+                $c = ( $n == 1 ) ? 'white' : ( ( $n == 0) ? 'red' : 'yellow' );
+                // $arr[$key]['categories'][$item]['class'] = $c;
+                $arr[$key]['categories'][$item]['class'] = ( current_user_can( 'editor' ) ) ? $c : 'white';
                 
                 if ( $c == 'red' ) $l = 'red';
                 if ( $c == 'yellow' && $l != 'red' ) $l = 'yellow';
                 
             }
+                    
+            // }
             
             $arr[$key]['URL_edit_color'] = $l;
             
