@@ -221,7 +221,7 @@ class mif_mr_set_core extends mif_mr_part_companion {
 
             }
 
-            $b['old_name'] = $b['name'];
+            $b['old_name'] = ( isset( $b['name'] ) ) ? $b['name'] : NULL;
             $b['name'] = $item[0];
             $b['method'] = 'manual';
 

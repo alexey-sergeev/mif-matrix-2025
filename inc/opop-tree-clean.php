@@ -614,8 +614,8 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
                     $arr[$key2]['meta']['cmp_descr'][] = ( ! empty( $tree['content']['competencies']['data'][$i] ) ) ?
                             array( 
                                 'name' => $tree['content']['competencies']['data'][$i]['name'],
-                                'descr' => $tree['content']['competencies']['data'][$i]['descr'],
-                                'category' => $tree['content']['competencies']['data'][$i]['category'],
+                                'descr' => ( isset( $tree['content']['competencies']['data'][$i]['descr'] ) ) ? $tree['content']['competencies']['data'][$i]['descr'] : NULL,
+                                'category' => ( isset( $tree['content']['competencies']['data'][$i]['category'] ) ) ? $tree['content']['competencies']['data'][$i]['category'] : NULL,
                                 ) :
                             array( 'name' => '', 'descr' => '', 'category' => '' );
                 }
