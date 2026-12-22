@@ -113,20 +113,20 @@ class mif_mr_competencies_screen extends mif_mr_lib_competencies {
                     
                 }
 
+                
+                // New
+    
+                if ( $f ) $out .= '<div class="row mb-3 mt-6">';
+                if ( $f ) $out .= '<div class="col bg-light p-3 fw-bolder text-center">';
+                // if ( $f ) $out .= '<div class="col mr-gray p-3 fw-bolder text-center">';
+                if ( $f ) $out .= '<a href="#" class="new"><i class="fa-solid fa-plus fa-xl"></i></a>';
+                if ( $f ) $out .= '</div>';
+                if ( $f ) $out .= '</div>';
+                
+                $out .= '</div>';
+                
             }
 
-            
-            // New
-
-            if ( $f ) $out .= '<div class="row mb-3 mt-6">';
-            if ( $f ) $out .= '<div class="col bg-light p-3 fw-bolder text-center">';
-            // if ( $f ) $out .= '<div class="col mr-gray p-3 fw-bolder text-center">';
-            if ( $f ) $out .= '<a href="#" class="new"><i class="fa-solid fa-plus fa-xl"></i></a>';
-            if ( $f ) $out .= '</div>';
-            if ( $f ) $out .= '</div>';
-            
-            $out .= '</div>';
-            
         }
 
         // Hidden
@@ -202,7 +202,8 @@ class mif_mr_competencies_screen extends mif_mr_lib_competencies {
     
     public static function get_item_body( $item )
     {
-        $name_indicators = apply_filters( 'mif-mr-name-indicators', array( 'знать', 'уметь' ) );
+        // $name_indicators = apply_filters( 'mif-mr-name-indicators', array( 'знать', 'уметь' ) );
+        $name_indicators = apply_filters( 'mif-mr-name-indicators', array( 'знает', 'умеет', 'владеет' ) );
         
         $out = '';
 
@@ -243,7 +244,7 @@ class mif_mr_competencies_screen extends mif_mr_lib_competencies {
                 $out .= '</div>';
                 
                 $out .= '<div class="col">';
-                foreach ( $item4 as $item5 ) $out .= '<p class="m-2">' . $item5 . '</p>';
+                foreach ( $item4 as $item5 ) $out .= '<p class="m-2">&mdash; ' . $item5 . '</p>';
                 $out .= '</div>';
                 $out .= '</div>';
                 
