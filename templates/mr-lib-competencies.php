@@ -19,6 +19,7 @@
                 <?php mif_mr_the_edit_link(); ?>
                 <?php mif_mr_the_advanced_edit_link(); ?>
                 <?php mif_mr_the_remove_link(); ?>
+                <?php mif_mr_download_link( 'text' ); ?>
                 
             </div>
 
