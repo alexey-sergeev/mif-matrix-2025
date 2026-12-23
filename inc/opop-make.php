@@ -71,14 +71,19 @@ class mif_mr_opop_make extends mif_mr_opop_tree_clean {
     
     public function make_xlsx_tpl()
     {
-        // global $wp_query;
+        global $wp_query;
         global $tree;
 
-        $course_name = ( ! empty( $_REQUEST['name'] ) ) ? sanitize_text_field( $_REQUEST['name'] ) : '';
+        $course_name = '';
 
+        if ( isset( $wp_query->query_vars['id'] ) ) $course_name = get_post( $wp_query->query_vars['id'] )->post_title;
+        if ( isset( $_REQUEST['name'] ) ) $course_name = sanitize_text_field( $_REQUEST['name'] );
+
+        // $course_name = ( ! empty( $_REQUEST['name'] ) ) ? sanitize_text_field( $_REQUEST['name'] ) : '';
+
+        
         $arr = array( 'name' => '', 'path' => '', 'res' => false );
 
-        // if ( isset( $wp_query->query_vars['id'] ) ) {
         if ( ! empty( $tree['content']['courses']['clean'][$course_name] ) ) {
 
             $arr2 = $tree['content']['courses']['clean'][$course_name];
@@ -122,7 +127,7 @@ class mif_mr_opop_make extends mif_mr_opop_tree_clean {
     
     public static function not_making()
     {
-        return apply_filters( 'not-making-x-tpl', array( 'ЭК', 'ЗЧ', 'ЗЧО', 'К', 'КР', 'КРП', 'ГИА' ) );
+        return apply_filters( 'not-making-x-tpl', array( 'ЭК', 'ЗЧ', 'ЗЧО', 'К', 'КР', 'КРП', 'ГИА', 'ФТД' ) );
     }
     
 

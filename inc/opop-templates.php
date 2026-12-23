@@ -124,6 +124,20 @@ function mif_mr_the_opop_url()
 // Выводит 
 //
 
+function mif_mr_link_to_lib()
+{
+    global $mif_mr_courses;
+    echo $mif_mr_courses->get_link_to_lib();    
+}
+
+
+
+
+
+//
+// Выводит 
+//
+
 function mif_mr_download_link( $type = 'text' )
 {
     // global $mif_mr_opop;

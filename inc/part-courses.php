@@ -72,6 +72,35 @@ class mif_mr_courses extends mif_mr_courses_list {
     
     
     // 
+    // Показывает ссылку на библиотеку
+    // 
+    
+    public function get_link_to_lib()
+    {
+        global $wp_query;    
+    
+        $out = '';
+
+        $course_id = $wp_query->query_vars['id'];
+        $link_lib = mif_mr_opop_core::get_opop_url() . 'lib-courses/' . $course_id;
+
+        // $out .= '<div class="mt-0 pb-5 pt-5">';
+        // $out .= mif_mr_opop_core::get_a_id( $course_id, 
+        //                                         $link_lib . '?back=courses', 
+        //                                         'Ссылка на библиотеку', 'p-2 pl-4 pr-4' );
+        // $out .= '</div>';
+
+                $out .= '<div class="mb-3">'; 
+                $out .= '<a href="' . $link_lib . 
+                        '?back=courses/' . $course_id . '" title="Ссылка на библиотеку"><span class="mr-btn mr-gray rounded"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>Ссылка</a>';
+                $out .= '</div>'; 
+
+        return apply_filters( 'mif_mr_get_link_to_lib', $out );
+    }
+    
+
+
+    // 
     // Показывает дисциплины
     // 
     

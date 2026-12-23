@@ -400,7 +400,8 @@ class mif_mr_opop extends mif_mr_opop_make {
 
         $out = '';
 
-        if ( isset( $_REQUEST['back'] ) ) $type = sanitize_key( $_REQUEST['back'] );
+        // if ( isset( $_REQUEST['back'] ) ) $type = sanitize_key( $_REQUEST['back'] );
+        if ( isset( $_REQUEST['back'] ) ) $type = sanitize_text_field( $_REQUEST['back'] );
 
         if ( isset( $wp_query->query_vars['id'] ) || in_array( $type, array( 'tools' ) ) ) {
 

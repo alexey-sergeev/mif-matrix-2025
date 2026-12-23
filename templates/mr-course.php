@@ -17,6 +17,7 @@
             
                 <?php mif_mr_the_comp_id(); ?>
                 <?php mif_mr_show_back( 'courses' ); ?>
+                <?php mif_mr_link_to_lib(); ?>
                 <?php mif_mr_download_link( 'x-tpl' ); ?>
                 <?php mif_mr_download_link( 'program' ); ?>
             

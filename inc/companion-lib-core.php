@@ -669,6 +669,8 @@ class mif_mr_companion_core {
 
         if ( isset( $wp_query->query_vars['id'] ) ) {
 
+            if ( get_post( $wp_query->query_vars['id'] )->post_parent != mif_mr_opop_core::get_opop_id() ) return;
+
             $out .= '<div class="mb-4">'; 
             // $out .= '<div><a href="' . get_edit_post_link( $wp_query->query_vars['id'] ) . '">Расширенный редактор</a></div>';
             $out .= '<a href="' . get_edit_post_link( $wp_query->query_vars['id'] ) . '" target="_blank">Расширенный редактор</a>';
@@ -697,6 +699,8 @@ class mif_mr_companion_core {
 
         if ( isset( $wp_query->query_vars['id'] ) ) {
 
+            if ( get_post( $wp_query->query_vars['id'] )->post_parent != mif_mr_opop_core::get_opop_id() ) return;
+
             $out .= '<div class="mb-4">'; 
             $out .= '<div><a href="?edit">Редактировать</a></div>';
             $out .= '</div>'; 
@@ -724,6 +728,8 @@ class mif_mr_companion_core {
         
         if ( isset( $wp_query->query_vars['id'] ) ) {
             
+            if ( get_post( $wp_query->query_vars['id'] )->post_parent != mif_mr_opop_core::get_opop_id() ) return; 
+
             $out .= '<div class="mb-4">'; 
             $out .= '<a href="#" class="msg-remove">Удалить</a>';
             

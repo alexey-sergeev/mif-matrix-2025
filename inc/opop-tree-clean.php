@@ -257,7 +257,8 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
     }
 
 
-   // 
+
+    // 
     // Сделать lib competencies чистыми
     // 
     
