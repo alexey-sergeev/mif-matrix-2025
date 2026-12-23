@@ -150,8 +150,12 @@ class mif_mr_attributes extends mif_mr_part_companion {
             // $out .= ( ! empty( $arr[$item] ) ) ? $arr[$item] : '<i class="mr-yellow p-1 pr-5 pl-5">нет данных</i>';
             // $out .= ( ! $f ) ? ( ! empty( $arr[$item] ) ) ? $arr[$item] : '<i class="mr-yellow p-1 pr-5 pl-5">нет данных</i>' : $arr[$item];
             // $out .= ( ! $f ) ? ( ( ! empty( $arr[$item] ) ) ? $arr[$item] : '<i class="mr-yellow p-1 pr-5 pl-5">нет данных</i>' ) : 
-            $out .= ( ! $f ) ? ( ( ! empty( $arr[$item] ) ) ? $arr[$item] : '<i class="' . $color . 'p-1 pr-5 pl-5">нет данных</i>' ) : 
-                                ( ( ! empty( $arr[$item] ) ) ? $arr[$item] : '' );
+            
+            $out .= ( ! $f ) ? ( ( isset( $arr[$item] ) ) ? $arr[$item] : '<i class="' . $color . 'p-1 pr-5 pl-5">нет данных</i>' ) : 
+                                ( ( isset( $arr[$item] ) ) ? $arr[$item] : '' );
+            // $out .= ( ! $f ) ? ( ( ! empty( $arr[$item] ) ) ? $arr[$item] : '<i class="' . $color . 'p-1 pr-5 pl-5">нет данных</i>' ) : 
+            //                     ( ( ! empty( $arr[$item] ) ) ? $arr[$item] : '' );
+
             // $out .= ( ! $f ) ? ( ! empty( $arr[$item] ) ) ? $arr[$item] : '<i class="mr-yellow p-1 pr-5 pl-5">нет данных</i>' : '';
             $out .= ( ! $f ) ? '' : '</textarea>';
             $out .= '</div>';
