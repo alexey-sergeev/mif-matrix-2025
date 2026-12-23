@@ -138,8 +138,14 @@ class mif_mr_main extends mif_mr_table {
         if ( empty( $tree['content']['competencies']['data'] ) ) $flags['a'] = false;
         if ( empty( $this->get_courses_arr() ) ) foreach( $flags as $k => $f ) if ( preg_match( '/^b.*/', $k ) ) $flags[$k] = false;
 
-        foreach ( $names as $key => $item ) if ( $flags[$key] ) $s .= $this->get_one_archive( $item, 'docx-' . $key );
+        
+        foreach ( $names as $key => $item ) {
             
+            if ( empty( $tree['content']['templates']['data']['templates']['index_by_place'][$key] ) ) continue;
+            if ( $flags[$key] ) $s .= $this->get_one_archive( $item, 'docx-' . $key );
+        
+        }
+        
         // $out .= '</div>';
 
         if ( ! empty( $s ) ) $out .= '<div class="col p-0 mb-6 mt-3">' . $s . '</div>';

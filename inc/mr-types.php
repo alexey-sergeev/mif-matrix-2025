@@ -620,6 +620,13 @@ class mif_mr_types extends mif_mr_functions {
                     'new_item_name' => __( 'Новое имя тип', 'mif-mr' ),
                     'menu_name' => __( 'Тип', 'mif-mr' ),
                 ),
+                'capabilities' => array(
+                    'manage_terms' => 'manage_categories',
+                    'edit_terms'   => 'manage_categories',
+                    'delete_terms' => 'manage_categories',
+                    // 'assign_terms' => 'edit_posts', // может и редактор, и автор
+                    'assign_terms' => 'read', // может и редактор, и автор
+                ),
                 'show_ui' => true,
                 'query_var' => true,
                 'rewrite' => array( 'slug' => 'file_type' ),

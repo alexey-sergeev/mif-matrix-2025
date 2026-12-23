@@ -141,6 +141,8 @@ class mif_mr_init extends mif_mr_types {
         // global $mif_mr_catalog_shortcode;
         // $mif_mr_catalog_shortcode = new mif_mr_catalog_shortcode();
         new mif_mr_catalog_shortcode();
+
+        
         
     }
     
