@@ -79,6 +79,25 @@ class mif_mr_param  extends mif_mr_part_core {
 
         $out = '';
         
+        // if ( isset( $tree['param']['parents']['data'] ) ) {
+            
+        //     foreach ( (array) $tree['param']['parents']['data'] as $item ) {
+
+        //         $out .= '<div class="col-12 bg-light p-2 mt-3 border border-light">' . $this->get_link_post( $item, 'opop' ) . '</div>';
+        //         // foreach ( $item ['att'] as $item2 ) $out .= '<div class="col-12 p-2">' . $item2 . '</div>';
+
+        //         if ( isset( $tree['param']['parents']['adapter'][$item] ) ) 
+        //             foreach ( $tree['param']['parents']['adapter'][$item] as $c => $cs ) 
+        //                 $out .= '<div class="col-12 p-2">' . $c . ' → ' . implode( ', ', $cs ) .  '</div>';
+
+        //     }
+
+        // } else {
+            
+        //     $out .= '<div class="col-12 p-2">none</div>';
+
+        // }
+
         if ( isset( $tree['param']['parents']['data_att'] ) ) {
             
             foreach ( (array) $tree['param']['parents']['data_att'] as $item ) {

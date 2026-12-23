@@ -279,6 +279,7 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
                 foreach ( $item['data']['content']['parts'] as $k => $i ) {
 
                     $arr[$key]['data']['content']['parts'][$k]['cmp'] = $this->do_adapter( $i['cmp'], $item['from_id'] );
+                    // $arr[$key]['data']['content']['parts'][$k]['cmp'] = $i['cmp'];
 
                 }
 
@@ -342,9 +343,10 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
 
             }  
 
+            $cmp = implode( ', ', $arr );
         }
 
-        return implode( ', ', $arr );
+        return $cmp;
 
     }
 

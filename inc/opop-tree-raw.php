@@ -49,6 +49,7 @@ class mif_mr_opop_tree_raw extends mif_mr_opop_core {
         // global $t;
         
         $t = array();
+        $t = $this->get_param_and_meta( $this->opop_id ); 
         
         // $tree['main']['title'] = $post->post_title;
         // $tree['main']['id'] = $post->ID;
@@ -67,7 +68,8 @@ class mif_mr_opop_tree_raw extends mif_mr_opop_core {
         
         foreach ( $this->parents_arr as $item ) {
             
-            $t = $this->arr_replace( $t, $this->get_param_and_meta( $item ) ); 
+            // $t = $this->arr_replace( $t, $this->get_param_and_meta( $item ) ); 
+            $t = $this->arr_replace_param( $t, $this->get_param_and_meta( $item ) ); 
             $t = $this->arr_replace( $t, $this->get_companion( 'courses', $item ) ); 
             $t = $this->arr_replace( $t, $this->get_companion( 'matrix', $item ) ); 
             $t = $this->arr_replace( $t, $this->get_companion( 'curriculum', $item ) ); 
@@ -116,6 +118,16 @@ class mif_mr_opop_tree_raw extends mif_mr_opop_core {
         }
 
         $arr = array_replace_recursive( $arr, $arr2 ); 
+
+        return $arr;
+    }
+
+
+
+    private function arr_replace_param( $arr, $arr2 )
+    {
+
+        if ( isset( $arr2['param']['attributes'] ) ) $arr['param']['attributes'] = $arr2['param']['attributes']; 
 
         return $arr;
     }
