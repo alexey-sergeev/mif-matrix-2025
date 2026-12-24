@@ -93,6 +93,8 @@ class mif_mr_set_courses extends mif_mr_set_core {
 
             // p($arr);
 
+            foreach ( $arr as $k => $i ) if ( in_array( $i['unit'], mif_mr_opop_make::not_making() ) ) unset( $arr[$k] );
+            
             $a = $this->get_select_info();
 
             $out = '';
