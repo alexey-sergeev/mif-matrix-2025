@@ -247,7 +247,8 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
 
         }
 
-        $percent = ( ! empty( $total_arr ) ) ? round( array_sum( $total_arr ) / count( $total_arr ) ) : 0;        
+        // $percent = ( ! empty( $total_arr ) ) ? round( array_sum( $total_arr ) / count( $total_arr ) ) : 0;        
+        $percent = ( ! empty( $total_arr ) ) ? floor( array_sum( $total_arr ) / count( $total_arr ) ) : 0;        
 
         $arr['total'] = array(
                                 'title' => 'Итоговая готовность ОПОП', 
