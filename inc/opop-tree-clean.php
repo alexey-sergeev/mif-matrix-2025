@@ -104,7 +104,7 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
                                 'percent' => ( $of_which !== 0 ) ? round( 100 * $count / $of_which ) : 0,
                                 'quality' => $quality,
                                 'url_quality' => 'courses',
-                                'result_quality' => ( $quality === 0 ) ? 'empty' :  ( ( $quality === 100 ) ? 'complete' : 'incomplete' ),
+                                'result_quality' => ( $quality === 0 ) ? 'empty' :  ( ( $quality == 100 ) ? 'complete' : 'incomplete' ),
                                     );
 
 
@@ -254,6 +254,9 @@ class mif_mr_opop_tree_clean extends mif_mr_opop_tree_raw {
                                 'title' => 'Итоговая готовность ОПОП', 
                                 'percent' => $percent,
                             );
+        
+
+                            
         return $arr;
     }
 

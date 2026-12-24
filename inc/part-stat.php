@@ -176,7 +176,7 @@ class mif_mr_stat extends mif_mr_part_core {
     {
 
         $out = '';
-
+        p($a);
         // $out .= '<div class="content p-3 mb-0">';
 
         $color = 'mr-gray';
